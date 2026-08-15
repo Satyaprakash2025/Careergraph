@@ -1,0 +1,878 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CareerGraph — Intelligent Job & Skill Explorer</title>
+
+    <meta name="description"
+          content="Explore jobs through your skill network using graph-powered career intelligence.">
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                CG
+            </div>
+
+            <div>
+                <h2>CareerGraph</h2>
+                <span>Skill Intelligence</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboard"
+               class="nav-item active">
+
+                <span class="nav-icon">⌂</span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="#jobs"
+               class="nav-item">
+
+                <span class="nav-icon">▣</span>
+
+                <span>Job Explorer</span>
+
+            </a>
+
+
+            <a href="#skills"
+               class="nav-item">
+
+                <span class="nav-icon">◆</span>
+
+                <span>My Skills</span>
+
+            </a>
+
+
+            <a href="#network"
+               class="nav-item">
+
+                <span class="nav-icon">◎</span>
+
+                <span>Skill Network</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="database-status">
+
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>CognoDB</strong>
+                    <small>Graph Connected</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section class="hero"
+                 id="dashboard">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    GRAPH-POWERED CAREER INTELLIGENCE
+                </span>
+
+
+                <h1>
+                    Explore jobs through
+                    <span>your skill network.</span>
+                </h1>
+
+
+                <p>
+                    Discover relevant opportunities by connecting
+                    your skills to related technologies, jobs,
+                    companies, and locations.
+                </p>
+
+
+                <!-- Skill Search -->
+
+                <div class="skill-search">
+
+                    <input
+                        type="text"
+                        id="skillInput"
+                        placeholder="Add a skill e.g. Python, Django, SQL..."
+                        autocomplete="off"
+                    >
+
+
+                    <button
+                        type="button"
+                        id="addSkillBtn"
+                        class="secondary-btn">
+
+                        + Add Skill
+
+                    </button>
+
+                </div>
+
+
+                <!-- Selected Skills -->
+
+                <div class="selected-skills"
+                     id="selectedSkills">
+
+                </div>
+
+
+                <!-- Find Jobs -->
+
+                <button
+                    type="button"
+                    id="findJobsBtn"
+                    class="primary-btn">
+
+                    Find Matching Jobs
+                    <span>→</span>
+
+                </button>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="hero-circle circle-one"></div>
+
+                <div class="hero-circle circle-two"></div>
+
+
+                <div class="floating-node node-python">
+
+                    <span>Python</span>
+
+                </div>
+
+
+                <div class="floating-node node-django">
+
+                    <span>Django</span>
+
+                </div>
+
+
+                <div class="floating-node node-job">
+
+                    <span>Backend Engineer</span>
+
+                </div>
+
+
+                <div class="hero-center-node">
+
+                    <div class="center-icon">
+                        CG
+                    </div>
+
+                    <strong>Your Career</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             STATS
+        ================================================== -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ◆
+                </div>
+
+                <div>
+
+                    <span>Skills Connected</span>
+
+                    <strong id="skillsConnected">
+                        5
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ▣
+                </div>
+
+                <div>
+
+                    <span>Matching Jobs</span>
+
+                    <strong id="matchingJobsCount">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    %
+                </div>
+
+                <div>
+
+                    <span>Average Match</span>
+
+                    <strong id="averageMatch">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ◎
+                </div>
+
+                <div>
+
+                    <span>Related Skills</span>
+
+                    <strong id="relatedSkillsCount">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             JOB EXPLORER
+        ================================================== -->
+
+        <section class="content-section"
+                 id="jobs">
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-label">
+                        OPPORTUNITIES
+                    </span>
+
+                    <h2>
+                        Jobs matching your skills
+                    </h2>
+
+                    <p>
+                        These opportunities are discovered
+                        through your CareerGraph.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="text-btn"
+                    id="viewAllJobsBtn">
+
+                    View All →
+
+                </button>
+
+            </div>
+
+
+            <!-- Jobs -->
+
+            <div
+                class="jobs-container"
+                id="jobsContainer">
+
+
+                <!-- Initial loading message -->
+
+                <div class="initial-job-state">
+
+                    <div class="initial-icon">
+                        🔎
+                    </div>
+
+                    <h3>
+                        Find your next opportunity
+                    </h3>
+
+                    <p>
+                        Select your skills above and click
+                        <strong>Find Matching Jobs</strong>
+                        to discover graph-powered opportunities.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Empty State -->
+
+            <div
+                class="empty-state"
+                id="emptyState"
+                style="display: none;">
+
+                <div class="empty-icon">
+                    🔍
+                </div>
+
+                <h3>
+                    No matching jobs found
+                </h3>
+
+                <p>
+                    Try adding another skill to expand
+                    your career network.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             MY SKILLS
+        ================================================== -->
+
+        <section class="content-section"
+                 id="skills">
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-label">
+                        YOUR PROFILE
+                    </span>
+
+                    <h2>
+                        My Skills
+                    </h2>
+
+                    <p>
+                        Skills currently connected to your
+                        CareerGraph profile.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="skills-profile-card">
+
+                <div class="profile-header">
+
+                    <div class="profile-avatar">
+                        SP
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Career Profile
+                        </h3>
+
+                        <p>
+                            Software Engineering
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-skills">
+
+                    <span class="profile-skill">
+                        Python
+                    </span>
+
+                    <span class="profile-skill">
+                        Django
+                    </span>
+
+                    <span class="profile-skill">
+                        SQL
+                    </span>
+
+                    <span class="profile-skill">
+                        JavaScript
+                    </span>
+
+                    <span class="profile-skill">
+                        REST API
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SKILL NETWORK
+        ================================================== -->
+
+        <section class="content-section"
+                 id="network">
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-label">
+                        GRAPH EXPLORER
+                    </span>
+
+                    <h2>
+                        Your Skill Network
+                    </h2>
+
+                    <p>
+                        Discover how your skills connect to
+                        related technologies, jobs, and companies.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Network Container -->
+
+            <div
+                class="network-container"
+                id="networkContainer">
+
+                <div class="loading-state">
+
+                    <div class="loader"></div>
+
+                    <p>
+                        Loading your skill network...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Graph Explanation -->
+
+            <div class="graph-explanation">
+
+                <div class="explanation-icon">
+                    ◎
+                </div>
+
+                <div>
+
+                    <h3>
+                        How CareerGraph works
+                    </h3>
+
+                    <p>
+                        CareerGraph uses relationships between
+                        candidates, skills, related skills,
+                        jobs, companies, and locations to discover
+                        opportunities that may not be obvious from
+                        a simple keyword search.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             GRAPH MODEL
+        ================================================== -->
+
+        <section class="content-section">
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-label">
+                        GRAPH MODEL
+                    </span>
+
+                    <h2>
+                        How your skills connect
+                    </h2>
+
+                    <p>
+                        CareerGraph follows relationships across
+                        multiple graph nodes.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="graph-model">
+
+                <div class="graph-model-node candidate">
+
+                    <span class="model-icon">
+                        👤
+                    </span>
+
+                    <strong>
+                        Candidate
+                    </strong>
+
+                    <small>
+                        You
+                    </small>
+
+                </div>
+
+
+                <div class="model-arrow">
+
+                    <span>HAS_SKILL</span>
+
+                    →
+
+                </div>
+
+
+                <div class="graph-model-node skill">
+
+                    <span class="model-icon">
+                        ◆
+                    </span>
+
+                    <strong>
+                        Skill
+                    </strong>
+
+                    <small>
+                        Python
+                    </small>
+
+                </div>
+
+
+                <div class="model-arrow">
+
+                    <span>RELATED_TO</span>
+
+                    →
+
+                </div>
+
+
+                <div class="graph-model-node related">
+
+                    <span class="model-icon">
+                        ◆
+                    </span>
+
+                    <strong>
+                        Related Skill
+                    </strong>
+
+                    <small>
+                        Django
+                    </small>
+
+                </div>
+
+
+                <div class="model-arrow">
+
+                    <span>REQUIRED_FOR</span>
+
+                    →
+
+                </div>
+
+
+                <div class="graph-model-node job">
+
+                    <span class="model-icon">
+                        ▣
+                    </span>
+
+                    <strong>
+                        Job
+                    </strong>
+
+                    <small>
+                        Software Engineer
+                    </small>
+
+                </div>
+
+
+                <div class="model-arrow">
+
+                    <span>AT_COMPANY</span>
+
+                    →
+
+                </div>
+
+
+                <div class="graph-model-node company">
+
+                    <span class="model-icon">
+                        ◆
+                    </span>
+
+                    <strong>
+                        Company
+                    </strong>
+
+                    <small>
+                        Wexa AI
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             WHY GRAPH
+        ================================================== -->
+
+        <section class="why-graph">
+
+
+            <div class="why-graph-content">
+
+                <span class="section-label">
+                    WHY A GRAPH DATABASE?
+                </span>
+
+
+                <h2>
+                    Relationships are the
+                    <span>data.</span>
+                </h2>
+
+
+                <p>
+                    Traditional job search focuses primarily on
+                    matching keywords. CareerGraph uses connected
+                    graph relationships to discover paths from
+                    your existing skills to related technologies,
+                    jobs, companies, and locations.
+                </p>
+
+
+                <div class="why-points">
+
+                    <div>
+
+                        <strong>
+                            Multi-hop discovery
+                        </strong>
+
+                        <span>
+                            Find opportunities through connected
+                            skills rather than direct matches only.
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            Relationship-aware search
+                        </strong>
+
+                        <span>
+                            Understand how skills, jobs and companies
+                            are connected.
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            Flexible graph model
+                        </strong>
+
+                        <span>
+                            Add new skills, companies, jobs and
+                            relationships without redesigning tables.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="why-graph-visual">
+
+                <div class="mini-graph">
+
+                    <div class="mini-node">
+                        Python
+                    </div>
+
+                    <div class="mini-line"></div>
+
+                    <div class="mini-node">
+                        Django
+                    </div>
+
+                    <div class="mini-line"></div>
+
+                    <div class="mini-node">
+                        Backend Job
+                    </div>
+
+                    <div class="mini-line"></div>
+
+                    <div class="mini-node">
+                        Company
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer class="footer">
+
+            <div>
+
+                <strong>
+                    CareerGraph
+                </strong>
+
+                <span>
+                    Intelligent Job & Skill Explorer
+                </span>
+
+            </div>
+
+
+            <div>
+
+                Built for the
+                <strong>
+                    CognoDB Take-Home Assignment
+                </strong>
+
+            </div>
+
+        </footer>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="{% static 'js/app.js' %}"></script>
+
+</body>
+
+</html>

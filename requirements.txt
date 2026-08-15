@@ -1,0 +1,3 @@
+Django
+neo4j
+python-dotenv
